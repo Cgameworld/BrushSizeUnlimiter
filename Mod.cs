@@ -1,17 +1,18 @@
-﻿using Game.Modding;
+﻿using BrushSizeUnlimiter.Locale;
+using Colossal.IO.AssetDatabase;
+using Colossal.Logging;
 using Game;
+using Game.Modding;
+using Game.SceneFlow;
+using Game.Settings;
 using HarmonyLib;
 using System;
 using System.Collections.Generic;
 using System.Drawing.Drawing2D;
 using System.Linq;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading.Tasks;
-using Game.Settings;
-using BrushSizeUnlimiter.Locale;
-using Colossal.IO.AssetDatabase;
-using Game.SceneFlow;
-using System.Runtime.InteropServices.ComTypes;
 
 namespace BrushSizeUnlimiter
 {
@@ -19,6 +20,8 @@ namespace BrushSizeUnlimiter
     {
         private Harmony? _harmony;
         public static MyOptions? Options { get; set; }
+
+        public static ILog log = LogManager.GetLogger($"{nameof(BrushSizeUnlimiter)}.{nameof(Mod)}").SetShowsErrorsInUI(false);
 
         public void OnLoad(UpdateSystem updateSystem)
         {
